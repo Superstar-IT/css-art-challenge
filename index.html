@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Frontend Challenge: Halloween CSS Art</title>
+    <meta name="description" content="Halloween CSS Art with minimal JS: pumpkin, bats, moon, haunted house, and spooky animations.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <h1 aria-label="Frontend Challenge: Halloween Edition" class="title">
+        <span class="title-main">Halloween Edition</span>
+        <span class="title-sub">CSS Art Challenge</span>
+      </h1>
+      <div class="controls" role="group" aria-label="Scene controls">
+        <button id="stormToggle" class="btn" aria-pressed="false">Toggle Storm</button>
+        <button id="themeToggle" class="btn" aria-pressed="false" aria-haspopup="true" aria-expanded="false">Theme</button>
+        <label class="color-control" for="accentPicker">
+          <span class="sr-only">Pick accent color</span>
+          <input id="accentPicker" class="color" type="color" value="#ff7a18" aria-label="Accent color picker" />
+        </label>
+        <div id="themePalette" class="palette" role="menu" aria-label="Choose pumpkin color" hidden>
+          <button class="swatch" role="menuitemradio" aria-checked="false" data-color="#ff7a18" style="--sw: #ff7a18" aria-label="Orange"></button>
+          <button class="swatch" role="menuitemradio" aria-checked="false" data-color="#ff4d4d" style="--sw: #ff4d4d" aria-label="Red"></button>
+          <button class="swatch" role="menuitemradio" aria-checked="false" data-color="#ffd166" style="--sw: #ffd166" aria-label="Gold"></button>
+          <button class="swatch" role="menuitemradio" aria-checked="false" data-color="#6ee7b7" style="--sw: #6ee7b7" aria-label="Mint"></button>
+          <button class="swatch" role="menuitemradio" aria-checked="false" data-color="#60a5fa" style="--sw: #60a5fa" aria-label="Blue"></button>
+          <button class="swatch" role="menuitemradio" aria-checked="false" data-color="#a78bfa" style="--sw: #a78bfa" aria-label="Lavender"></button>
+          <button class="swatch" role="menuitemradio" aria-checked="false" data-color="#f472b6" style="--sw: #f472b6" aria-label="Pink"></button>
+          <button class="swatch" role="menuitemradio" aria-checked="false" data-color="#94a3b8" style="--sw: #94a3b8" aria-label="Slate"></button>
+        </div>
+        <button id="spiderToggle" class="btn" aria-pressed="false">Summon Spider</button>
+        <button id="pauseToggle" class="btn" aria-pressed="false">Pause Animations</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="stage-wrapper">
+        <!-- Decorative scene; important parts labelled for accessibility -->
+        <div id="stage" class="stage" aria-label="Spooky Halloween scene" role="img">
+          <!-- Night sky backdrop -->
+          <div class="sky"></div>
+
+          <!-- Moon -->
+          <div class="moon" aria-hidden="true">
+            <div class="crater c1"></div>
+            <div class="crater c2"></div>
+            <div class="crater c3"></div>
+          </div>
+
+          <!-- Stars -->
+          <div class="stars" aria-hidden="true"></div>
+
+          <!-- Bats (animated) -->
+          <div class="bats" aria-hidden="true">
+            <div class="bat b1">
+              <span class="wing left"></span><span class="body"></span><span class="wing right"></span>
+            </div>
+            <div class="bat b2">
+              <span class="wing left"></span><span class="body"></span><span class="wing right"></span>
+            </div>
+            <div class="bat b3">
+              <span class="wing left"></span><span class="body"></span><span class="wing right"></span>
+            </div>
+          </div>
+
+          <!-- Parallax hills -->
+          <div class="hills back" aria-hidden="true"></div>
+          <div class="hills front" aria-hidden="true"></div>
+
+          <!-- Haunted house silhouette -->
+          <div class="ground-line" aria-hidden="true"></div>
+          <div class="house" aria-hidden="true">
+            <div class="tower t1"><span class="window w1"></span></div>
+            <div class="tower t2"><span class="window w2"></span></div>
+            <div class="roof r1"></div>
+            <div class="roof r2"></div>
+            <div class="door"></div>
+          </div>
+
+          <!-- Drifting fog -->
+          <div class="fog f1" aria-hidden="true"></div>
+          <div class="fog f2" aria-hidden="true"></div>
+
+          <!-- Witch flyby -->
+          <div class="witch" aria-hidden="true">
+            <span class="hat"></span>
+            <span class="head"></span>
+            <span class="cloak"></span>
+            <span class="broom"></span>
+          </div>
+
+          <!-- Floating ghost -->
+          <div class="ghost" aria-hidden="true">
+            <span class="eye e1"></span>
+            <span class="eye e2"></span>
+            <span class="mouth"></span>
+          </div>
+
+          <!-- Jack-o'-lantern pumpkin -->
+          <figure class="pumpkin" aria-label="Glowing jack-o'-lantern">
+            <div class="pumpkin-body">
+              <div class="segment s1"></div>
+              <div class="segment s2"></div>
+              <div class="segment s3"></div>
+              <div class="segment s4"></div>
+              <div class="segment s5"></div>
+              <div class="stem"></div>
+              <div class="face">
+                <div class="eye left" aria-hidden="true"></div>
+                <div class="eye right" aria-hidden="true"></div>
+                <div class="nose" aria-hidden="true"></div>
+                <div class="mouth" aria-hidden="true"></div>
+              </div>
+              <div class="candle">
+                <div class="flame l1"></div>
+                <div class="flame l2"></div>
+                <div class="flame l3"></div>
+              </div>
+            </div>
+            <figcaption class="sr-only">A carved pumpkin with a flickering candle inside.</figcaption>
+          </figure>
+
+          <!-- Spider (summoned) -->
+          <div class="spider" aria-hidden="true">
+            <span class="thread"></span>
+            <span class="body"></span>
+            <span class="leg l1"></span><span class="leg l2"></span>
+            <span class="leg l3"></span><span class="leg l4"></span>
+          </div>
+
+          <!-- Occasional lightning for storm mode -->
+          <div class="lightning" aria-hidden="true"></div>
+
+          <!-- Shooting star -->
+          <div class="shooting-star" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="note">
+        <p>
+          Built primarily with CSS; animations respect <code>prefers-reduced-motion</code>. Use the buttons above to toggle a storm effect and pause animations.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Frontend Challenge: Halloween Edition — CSS Art by You
+      </p>
+    </footer>
+
+    <script src="./script.js" defer></script>
+  </body>
+  </html>
+
+
